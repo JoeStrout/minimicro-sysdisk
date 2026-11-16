@@ -17,7 +17,7 @@ end for
 for kpKey in "123456789+-/*"
 	allInputs.push "[" + kpKey + "]"
 end for
-for f in range(1,15)
+for f in range(1,12)
 	allInputs.push "f" + f
 end for
 for mod in ["shift", "ctrl", "alt", "cmd"]
@@ -37,6 +37,7 @@ end for
 allAxes = ["Horizontal", "Vertical", 
            "Mouse X", "Mouse Y", "Mouse ScrollWheel",
            "Tilt X", "Tilt Y", "Tilt Z"]
+// (But note: Tilt axes are not currently supported due to Raylib limitations.)
 for i in range(1,16)
 	allAxes.push "JoyAxis" + i
 	for joyNum in range(1,8)

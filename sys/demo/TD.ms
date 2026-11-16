@@ -38,7 +38,7 @@ display(7).mode = displayMode.pixel
 display(7).fillRect 0, 0, 13*64, 10*64, "#939FFFFF"
 
 levelMap = file.readLines("/usr/data/td-maps.txt")
-if levelMap == null then levelMap = file.readLines("/sys/data/td-maps.txt")
+if levelMap isa error then levelMap = file.readLines("/sys/data/td-maps.txt")
 if not levelMap[-1] then levelMap.remove -1
 levelMap.reverse // (since coordinates are bottom-up)
 mapH = levelMap.len; mapW = levelMap[0].len

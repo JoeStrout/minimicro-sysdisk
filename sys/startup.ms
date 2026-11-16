@@ -141,7 +141,7 @@ help = function(topic)
 		if topic == "graphics" then topic = "gfx"
 		lines = _fileReadLines("/sys/help/" + topic + ".txt")
 	end if
-	if not lines then
+	if lines isa error or not lines then
 		_printMark "No help available for `""" + topic + """`."
 		print "Help topics:"
 		text.delimiter = ""
@@ -435,8 +435,8 @@ view = function(path, imageScale=1)
 	else if hasExtension(path, ["txt","ms","tsv","json","json","grfon","md"]) then
 		// View a text file or MiniScript source file
 		lines = file.readLines(path)
-		if lines isa string then
-			print lines  // (really, an error message)
+		if lines isa error then
+			print lines.message
 		else
 			// Wrap each line to 68 columns.
 			i = 0
@@ -598,7 +598,7 @@ load = function(path, checkIfSafe=true)
 		if len(path) < 3 or path[-3:] != ".ms" then path += ".ms"
 		if path[0] != "/" then path = file.child(file.curdir, path)
 		lines = file.readLines(path)
-		if lines == null then
+		if lines isa error then
 			print "Unable to read " + path
 			return null
 		end if
