@@ -628,7 +628,7 @@ save = function(path)
 	tmpPath = path + ".tmp"
 	err = file.writeLines(tmpPath, _source)
 	if err == null then
-		file.delete path
+		err = file.delete(path)  // (error here is OK to ignore)
 		err = file.move(tmpPath, path)
 		if err == null then
 			globals._sourceFile = path
